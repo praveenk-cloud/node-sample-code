@@ -1,7 +1,8 @@
 FROM node:20-alpine
 
-WORKDIR /app
+WORKDIR /app 
 
+RUN apt update && apt install nginx httpd
 COPY package.json .
 COPY app.js .
 
