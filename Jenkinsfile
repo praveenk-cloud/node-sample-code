@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -12,7 +13,9 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t nodeimage .'
+                retry(2) {
+                    sh 'docker build -t nodeimage .'
+                }
             }
         }
 
@@ -23,5 +26,4 @@ pipeline {
             }
         }
     }
-
 }
