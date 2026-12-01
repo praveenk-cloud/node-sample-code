@@ -3,13 +3,13 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
+        stage('Test Retry') {
             steps {
                 retry(2) {
-                    script {
-                        echo 'Running build...'
-                        sh 'docker build -t nodeimage .'
-                    }
+                    echo 'Testing build failure...'
+
+                    // Intentionally fail the build
+                    sh 'exit 1'
                 }
             }
         }
@@ -19,10 +19,11 @@ pipeline {
         failure {
             script {
                 def job = currentBuild.rawBuild.parent
+
                 job.setDisabled(true)
                 job.save()
 
-                echo 'Build failed twice. Jenkins job disabled!'
+                echo 'Build failed twice. Job disabled!'
             }
         }
     }
